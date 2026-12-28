@@ -103,6 +103,16 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
   .services:before{opacity:.22}
 }
 
+
+/* One continuous car image spans the hero and services sections. */
+.hero-services-backdrop{position:relative;isolation:isolate;overflow:hidden;background:#191e24}
+.hero-services-backdrop:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,rgba(21,25,30,.82),rgba(21,25,30,.38) 55%,rgba(21,25,30,.72)),url('horizon-car-bg.svg') center center / cover no-repeat;opacity:.92}
+.hero-services-backdrop .hero{background:transparent}
+.hero-services-backdrop .services{background:transparent}
+.hero-services-backdrop .hero:before,
+.hero-services-backdrop .services:before{content:none}
+@media(max-width:700px){.hero-services-backdrop:before{background-position:center center;opacity:.72}}
+
 </style>
 </head>
 <body>
@@ -111,6 +121,7 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
 <div class="links"><a href="#services">Services</a><a href="#our-work">See the Difference</a><a href="#reviews">Reviews</a><a href="#team">Meet the Team</a><a class="btn" href="#quote">Request a Quote</a><a href="#about">Why Horizon</a></div>
 </nav></div></header>
 <main id="top">
+<div class="hero-services-backdrop">
 <section class="hero"><div class="wrap"><div class="eyebrow">Mobile Auto Detailing · Central Iowa</div><h1><span>Horizon</span><small>Mobile Detailing</small></h1><p>From a refreshed interior to a complete detail, we bring careful, dependable service right to your driveway.</p><div class="actions"><a class="btn" href="#quote">Request a Quote</a><a class="btn outline" href="#services">Explore Services</a></div><div class="hero-note">LOCALLY OPERATED &nbsp;·&nbsp; MOBILE SERVICE</div></div></section>
 <section class="services" id="services"><div class="wrap"><div class="section-head"><div class="eyebrow">Our Services</div><h2>Choose the detail that fits your vehicle.</h2><p>Every vehicle is different. Tell us what you need and we’ll put together a quote.</p></div>
 <div class="service-tabs" role="tablist" aria-label="Service categories">
@@ -138,6 +149,7 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
 <article class="service featured"><button class="service-trigger" type="button" aria-expanded="false"><span class="tag">Complete Package</span><h3>Beyond the Horizon</h3><p>Our most comprehensive inside-and-out refresh.</p><span class="service-hint">View what's included</span></button><div class="service-details"><div class="service-details-inner"><ul><li>Everything in Interior Plus</li><li>Everything in Basic Exterior</li><li>Water-beading paint-protection layer to help water roll off and reduce spotting</li></ul></div></div></article>
 </div></div>
 </div></section>
+</div>
 
 <section class="work" id="our-work"><div class="wrap comparison-wrap"><div class="section-head"><div class="eyebrow">Our Work</div><h2>See the difference.</h2><p>Move through the gallery, then drag the comparison line to see each before-and-after.</p></div><div class="gallery-shell"><button class="gallery-arrow gallery-prev" type="button" aria-label="Previous gallery photo">‹</button><div class="gallery-viewport" id="gallery-viewport"><div class="gallery-track" id="gallery-track"><article class="comparison-item"><div class="comparison-stage" id="horizon-comparison-1" style="--split:50%"><div class="comparison-side after" aria-hidden="true"><div class="placeholder-mark">+</div><strong>AFTER PHOTO</strong><span>Add the finished-detail photo here.</span></div><div class="comparison-side before" aria-hidden="true"><div class="placeholder-mark">+</div><strong>BEFORE PHOTO</strong><span>Add the matching starting photo here.</span></div><span class="comparison-label left">Before</span><span class="comparison-label right">After</span><div class="comparison-divider"></div><div class="comparison-handle" aria-hidden="true">↔</div><input class="comparison-input" id="comparison-slider-1" type="range" min="0" max="100" value="50" aria-label="Gallery 1: drag to compare before and after photos"></div><p class="comparison-caption"><strong>Detail 01</strong> · Real job photos coming soon</p></article>
 <article class="comparison-item"><div class="comparison-stage" id="horizon-comparison-2" style="--split:50%"><div class="comparison-side after" aria-hidden="true"><div class="placeholder-mark">+</div><strong>AFTER PHOTO</strong><span>Add the finished-detail photo here.</span></div><div class="comparison-side before" aria-hidden="true"><div class="placeholder-mark">+</div><strong>BEFORE PHOTO</strong><span>Add the matching starting photo here.</span></div><span class="comparison-label left">Before</span><span class="comparison-label right">After</span><div class="comparison-divider"></div><div class="comparison-handle" aria-hidden="true">↔</div><input class="comparison-input" id="comparison-slider-2" type="range" min="0" max="100" value="50" aria-label="Gallery 2: drag to compare before and after photos"></div><p class="comparison-caption"><strong>Detail 02</strong> · Real job photos coming soon</p></article>

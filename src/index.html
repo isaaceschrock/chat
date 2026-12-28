@@ -114,15 +114,15 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
   width:min(86%,1080px);height:1px;z-index:3;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(198,160,100,.58) 12%,rgba(121,184,232,.42) 50%,rgba(198,160,100,.58) 88%,transparent);
 }
-.hero-services-backdrop{position:relative;isolation:isolate;overflow:hidden;background:#191e24}
-.hero-services-backdrop:before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+.hero-services-backdrop{
+  position:relative;isolation:isolate;overflow:hidden;background-color:#191e24;
   background-image:
     linear-gradient(180deg,rgba(21,25,30,.24) 0%,rgba(21,25,30,.40) 38%,rgba(21,25,30,.82) 72%,#191e24 100%),
     url('horizon-car-bg.svg');
   background-size:100% 100%,100% auto;
   background-position:center,center top;
   background-repeat:no-repeat;
+  background-attachment:fixed;
 }
 .hero-services-backdrop .hero,
 .hero-services-backdrop .services{background:transparent;border-top:0;border-bottom:0}
@@ -131,10 +131,7 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
 .hero-services-backdrop>.hero,
 .hero-services-backdrop>.services{position:relative;z-index:1}
 @media(max-width:700px){
-  .hero-services-backdrop:before{
-    background-size:100% 100%,100% auto;
-    background-position:center,center top;
-  }
+  .hero-services-backdrop{background-attachment:scroll}
 }
 
 </style>

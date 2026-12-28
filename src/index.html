@@ -110,8 +110,17 @@ function positionGallery(animate=true){
  galleryDots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===galleryIndex);if(i===galleryIndex)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
 }
 function moveGallery(index,animate=true){
- galleryIndex=((index%gallerySlides.length)+gallerySlides.length)%gallerySlides.length;
- galleryPhysicalIndex=galleryIndex+1;
+ const count=gallerySlides.length;
+ if(index<0){
+  galleryIndex=count-1;
+  galleryPhysicalIndex=0;
+ }else if(index>=count){
+  galleryIndex=0;
+  galleryPhysicalIndex=count+1;
+ }else{
+  galleryIndex=index;
+  galleryPhysicalIndex=index+1;
+ }
  positionGallery(animate);
 }
 galleryTrack.addEventListener('transitionend',event=>{

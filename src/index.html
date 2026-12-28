@@ -52,6 +52,29 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
  #about:before{background-position:calc(0% - 140px) center;background-size:760px auto;opacity:.34}
  .services:before{background-position:calc(100% + 145px) center;background-size:820px auto;opacity:.4}
 }
+
+/* Full-width automotive backgrounds: each image now spans edge to edge. */
+.hero:before,
+#about:before,
+.services:before{
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+.hero:before{opacity:.34}
+#about:before{opacity:.24}
+.services:before{opacity:.30}
+@media(max-width:700px){
+  .hero:before,
+  #about:before,
+  .services:before{background-position:center center;background-size:cover}
+  .hero:before{opacity:.24}
+  #about:before{opacity:.18}
+  .services:before{opacity:.22}
+}
+
 </style>
 </head>
 <body>

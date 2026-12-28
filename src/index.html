@@ -333,13 +333,20 @@ function moveGallery(index,animate=true){
  positionGallery(animate);
 }
 galleryTrack.addEventListener('transitionend',event=>{
- if(event.target!==galleryTrack)return;
+ if(event.target!==galleryTrack||event.propertyName!=='transform')return;
  if(galleryPhysicalIndex===0||galleryPhysicalIndex===gallerySlides.length+1){
+  const wrappedIndex=galleryPhysicalIndex===0?gallerySlides.length:1;
+  galleryTrack.style.transition='none';
   galleryTrack.classList.add('is-resetting');
-  galleryPhysicalIndex=galleryPhysicalIndex===0?gallerySlides.length:1;
+  galleryPhysicalIndex=wrappedIndex;
   positionGallery(false);
   void galleryTrack.offsetWidth;
-  galleryTrack.classList.remove('is-resetting');
+  requestAnimationFrame(()=>{
+   requestAnimationFrame(()=>{
+    galleryTrack.classList.remove('is-resetting');
+    galleryTrack.style.transition='';
+   });
+  });
  }
 });
 galleryTrackSlides.forEach(slide=>{const slider=slide.querySelector('.comparison-input'),stage=slide.querySelector('.comparison-stage');if(slider&&stage)slider.addEventListener('input',()=>stage.style.setProperty('--split',slider.value+'%'));});

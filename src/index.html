@@ -257,6 +257,19 @@ body main section#about::before{
   .mobile-follow-us .contact-card{margin-top:0}
 }
 
+
+.faq{background:#191e24}
+.faq-list{display:grid;gap:12px;max-width:900px}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.faq-item[open]{border-color:rgba(121,184,232,.55)}
+.faq-item summary{position:relative;list-style:none;cursor:pointer;padding:19px 56px 19px 21px;font-family:Manrope,"DM Sans",sans-serif;font-size:15px;font-weight:750;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";position:absolute;right:21px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:22px;font-weight:500}
+.faq-item[open] summary:after{content:"−"}
+.faq-item summary:focus-visible{outline:2px solid var(--horizon-blue);outline-offset:-4px}
+.faq-answer{padding:0 21px 18px;color:var(--muted);font-size:14px;line-height:1.7}
+.faq-answer p{margin:0;max-width:760px}
+@media(max-width:560px){.faq-item summary{padding:17px 48px 17px 16px;font-size:14px}.faq-item summary:after{right:17px}.faq-answer{padding:0 16px 16px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -320,6 +333,15 @@ body main section#about::before{
 <button class="btn submit" id="submit-button" type="submit">Send Quote Request</button>
 <p class="form-note">After submitting, please keep an eye on your email and text messages for our reply. No payment is taken through this form. We’ll contact you to discuss your quote.</p>
 </form></div></section>
+
+<section class="faq" id="faq"><div class="wrap"><div class="section-head"><div class="eyebrow">Good to Know</div><h2>Frequently asked questions.</h2><p>A few quick answers before you book. If you still have questions, send us a message and we’ll help.</p></div><div class="faq-list">
+<details class="faq-item"><summary>What areas do you serve?</summary><div class="faq-answer"><p>Horizon serves Adel, Waukee, Dallas Center, DeSoto, Van Meter, and nearby Central Iowa communities. If you’re unsure whether we can come to you, reach out and ask.</p></div></details>
+<details class="faq-item"><summary>How do I get a quote?</summary><div class="faq-answer"><p>Fill out the quote form with your contact information, vehicle, and the service you’re interested in. We’ll follow up to discuss what your vehicle needs and provide a quote.</p></div></details>
+<details class="faq-item"><summary>Do I need to know which package I want?</summary><div class="faq-answer"><p>No. Choose “Not sure yet” on the quote form and tell us what you’re looking to have cleaned. We can help you figure out which service makes sense.</p></div></details>
+<details class="faq-item"><summary>How does mobile detailing work?</summary><div class="faq-answer"><p>We come to your location to detail your vehicle. When we arrange your appointment, we’ll confirm the location and any setup details needed for the job.</p></div></details>
+<details class="faq-item"><summary>How long will my detail take?</summary><div class="faq-answer"><p>Timing depends on the vehicle’s size, condition, and the service requested. We’ll give you a better time estimate when we discuss your quote.</p></div></details>
+<details class="faq-item"><summary>How do I book an appointment?</summary><div class="faq-answer"><p>Start by sending a quote request. We’ll contact you to go over the details and coordinate a time that works.</p></div></details>
+</div></div></section>
 <section id="about"><div class="wrap"><div class="split"><div class="statement"><div class="eyebrow">Driven by Detail.</div><h2>We believe the details make the difference.</h2><p>Horizon Mobile Detailing is built around doing the job carefully and treating every vehicle with respect. We work to leave your vehicle feeling clean, refreshed, and ready for the road.</p><a class="btn outline" href="#quote">Let’s talk about your vehicle</a></div><div class="values"><div class="value"><strong>Care in every step</strong><span>We take the time to handle the small things that make a difference.</span></div><div class="value"><strong>Convenient mobile service</strong><span>Professional attention brought right to your driveway.</span></div><div class="value"><strong>A detail that fits your needs</strong><span>Tell us about your vehicle and we’ll help find the right service.</span></div></div></div><div class="faith-verse"><p>“Whatever you do, work at it with all your heart, as working for the Lord.”</p><span>COLOSSIANS 3:23</span></div></div></section>
 <div class="mobile-follow-us wrap"><div class="contact-card"><strong>Follow Us</strong><p>Instagram: <a href="https://www.instagram.com/horizonmobile.detailing/" target="_blank" rel="noopener noreferrer">@horizonmobile.detailing</a></p><p>Facebook: <a href="https://www.facebook.com/search/top?q=Horizon%20Detailing" target="_blank" rel="noopener noreferrer">Horizon Detailing</a></p><p>TikTok: <a href="https://www.tiktok.com/@horizonmobile.detailing" target="_blank" rel="noopener noreferrer">@horizonmobile.detailing</a></p></div></div>
 </main>

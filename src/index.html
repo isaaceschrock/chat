@@ -96,17 +96,38 @@ document.querySelectorAll('.service-trigger').forEach(trigger=>{trigger.addEvent
 const galleryViewport=document.getElementById('gallery-viewport'),galleryTrack=document.getElementById('gallery-track');
 const gallerySlides=[...galleryTrack.querySelectorAll('.comparison-item')],galleryDots=[...document.querySelectorAll('.gallery-dot')];
 const galleryPrev=document.querySelector('.gallery-prev'),galleryNext=document.querySelector('.gallery-next');
-let galleryIndex=1,galleryPointerStart=0,galleryPointerActive=false;
-function moveGallery(index,animate=true){
- galleryIndex=Math.max(0,Math.min(gallerySlides.length-1,index));
+const firstClone=gallerySlides[0].cloneNode(true),lastClone=gallerySlides[gallerySlides.length-1].cloneNode(true);
+[firstClone,lastClone].forEach(clone=>{clone.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));clone.removeAttribute('id');clone.setAttribute('aria-hidden','true');});
+galleryTrack.prepend(lastClone);galleryTrack.append(firstClone);
+const galleryTrackSlides=[...galleryTrack.querySelectorAll('.comparison-item')];
+let galleryIndex=1,galleryPhysicalIndex=2,galleryPointerStart=0,galleryPointerActive=false;
+function positionGallery(animate=true){
  galleryTrack.style.transition=animate?'transform .48s cubic-bezier(.22,.7,.2,1)':'none';
- const slide=gallerySlides[galleryIndex];
+ const slide=galleryTrackSlides[galleryPhysicalIndex];
  const offset=galleryViewport.clientWidth/2-slide.offsetLeft-slide.offsetWidth/2;
  galleryTrack.style.transform='translateX('+offset+'px)';
- gallerySlides.forEach((item,i)=>item.classList.toggle('is-active',i===galleryIndex));
+ galleryTrackSlides.forEach((item,i)=>item.classList.toggle('is-active',i===galleryPhysicalIndex));
  galleryDots.forEach((dot,i)=>{dot.classList.toggle('is-active',i===galleryIndex);if(i===galleryIndex)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
- galleryPrev.disabled=galleryIndex===0;galleryNext.disabled=galleryIndex===gallerySlides.length-1;
 }
+function moveGallery(index,animate=true){
+ galleryIndex=((index%gallerySlides.length)+gallerySlides.length)%gallerySlides.length;
+ galleryPhysicalIndex=galleryIndex+1;
+ positionGallery(animate);
+}
+galleryTrack.addEventListener('transitionend',event=>{
+ if(event.target!==galleryTrack)return;
+ if(galleryPhysicalIndex===0){galleryPhysicalIndex=gallerySlides.length;positionGallery(false);}
+ else if(galleryPhysicalIndex===gallerySlides.length+1){galleryPhysicalIndex=1;positionGallery(false);}
+});
+galleryTrackSlides.forEach(slide=>{const slider=slide.querySelector('.comparison-input'),stage=slide.querySelector('.comparison-stage');if(slider&&stage)slider.addEventListener('input',()=>stage.style.setProperty('--split',slider.value+'%'));});
+galleryPrev.addEventListener('click',()=>moveGallery(galleryIndex-1));
+galleryNext.addEventListener('click',()=>moveGallery(galleryIndex+1));
+galleryDots.forEach((dot,index)=>dot.addEventListener('click',()=>moveGallery(index)));
+galleryViewport.addEventListener('pointerdown',event=>{if(event.target.closest('.comparison-input'))return;galleryPointerStart=event.clientX;galleryPointerActive=true;galleryViewport.classList.add('is-dragging');galleryTrack.style.transition='none';});
+galleryViewport.addEventListener('pointerup',event=>{if(!galleryPointerActive)return;galleryPointerActive=false;galleryViewport.classList.remove('is-dragging');const delta=event.clientX-galleryPointerStart;if(Math.abs(delta)>45)moveGallery(galleryIndex+(delta<0?1:-1));else positionGallery(true);});
+galleryViewport.addEventListener('pointercancel',()=>{galleryPointerActive=false;galleryViewport.classList.remove('is-dragging');positionGallery(true);});
+window.addEventListener('resize',()=>positionGallery(false));
+positionGallery(false);
 gallerySlides.forEach(slide=>{const slider=slide.querySelector('.comparison-input'),stage=slide.querySelector('.comparison-stage');slider.addEventListener('input',()=>stage.style.setProperty('--split',slider.value+'%'));});
 galleryPrev.addEventListener('click',()=>moveGallery(galleryIndex-1));
 galleryNext.addEventListener('click',()=>moveGallery(galleryIndex+1));

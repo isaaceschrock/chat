@@ -115,17 +115,15 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
   background:linear-gradient(90deg,transparent,rgba(198,160,100,.58) 12%,rgba(121,184,232,.42) 50%,rgba(198,160,100,.58) 88%,transparent);
 }
 .hero-services-backdrop{
-  position:relative;isolation:isolate;overflow:hidden;background-color:#191e24;
-  background-image:
-    linear-gradient(180deg,rgba(21,25,30,.24) 0%,rgba(21,25,30,.40) 38%,rgba(21,25,30,.82) 72%,#191e24 100%),
-    url('horizon-car-bg.svg');
-  background-size:100% 100%,100% auto;
-  background-position:center,center top;
+  position:relative;isolation:isolate;overflow:hidden;background-color:transparent;
+  background-image:url('horizon-car-bg.svg');
+  background-size:100% auto;
+  background-position:center top;
   background-repeat:no-repeat;
   background-attachment:fixed;
 }
 .hero-services-backdrop .hero,
-.hero-services-backdrop .services{background:transparent;border-top:0;border-bottom:0}
+.hero-services-backdrop .services{background:transparent!important;border:0!important;box-shadow:none!important}
 .hero-services-backdrop .hero:before,
 .hero-services-backdrop .services:before{content:none}
 .hero-services-backdrop>.hero,

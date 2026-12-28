@@ -370,6 +370,14 @@ body main section#about::before{
 <footer><div class="wrap foot"><div class="foot-brand"><img src="horizon-logo.svg" alt="Horizon Mobile Detailing"></div><div>© <span id="year"></span> Horizon Mobile Detailing &nbsp;·&nbsp; <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a></div></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+const faqDrawer=document.querySelector('.faq-drawer');
+if(faqDrawer){
+ const desktopHover=window.matchMedia('(hover:hover) and (pointer:fine)');
+ faqDrawer.addEventListener('pointerenter',()=>{if(desktopHover.matches)faqDrawer.open=true;});
+ faqDrawer.addEventListener('pointerleave',()=>{if(desktopHover.matches)faqDrawer.open=false;});
+ faqDrawer.querySelector(':scope > summary').addEventListener('click',event=>{if(desktopHover.matches){event.preventDefault();faqDrawer.open=true;}});
+}
+
 const categoryTabs=[...document.querySelectorAll('.service-tab')],categoryPanels=[...document.querySelectorAll('.service-panel')];
 function activateServiceTab(tab){categoryTabs.forEach(item=>{const active=item===tab;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;});categoryPanels.forEach(panel=>{const active=panel.id===tab.getAttribute('aria-controls');panel.hidden=!active;panel.classList.toggle('is-active',active);});}
 categoryTabs.forEach(tab=>{tab.addEventListener('click',()=>activateServiceTab(tab));tab.addEventListener('mouseenter',()=>{if(window.matchMedia('(hover:hover) and (pointer:fine)').matches)activateServiceTab(tab);});tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();let index=categoryTabs.indexOf(tab);if(event.key==='ArrowRight')index=(index+1)%categoryTabs.length;else if(event.key==='ArrowLeft')index=(index-1+categoryTabs.length)%categoryTabs.length;else if(event.key==='Home')index=0;else index=categoryTabs.length-1;categoryTabs[index].focus();activateServiceTab(categoryTabs[index]);});});

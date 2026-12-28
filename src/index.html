@@ -143,12 +143,16 @@ main,.hero-services-backdrop,main>section,.hero,.services,.work,.reviews,.team,.
 @media(max-width:700px){body:before{background-position:center center;background-size:cover}}
 
 
-/* Consistent section dividers — explicitly override older section-specific pseudo-element rules. */
+/* Consistent section dividers. Keep them inside their section so they never
+   paint over the sticky navigation, and explicitly restore the #about divider. */
+section:not(.hero){
+  isolation:isolate;
+}
 section:not(.hero)::before{
   content:""!important;
   display:block!important;
   position:absolute!important;
-  z-index:20!important;
+  z-index:0!important;
   top:0!important;
   left:50%!important;
   right:auto!important;
@@ -163,11 +167,30 @@ section:not(.hero)::before{
   box-shadow:none!important;
   pointer-events:none!important;
 }
+section:not(.hero)>.wrap{
+  position:relative;
+  z-index:1;
+}
+body main section#about::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  top:0!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(86%,1080px)!important;
+  height:1px!important;
+  background:var(--line)!important;
+  pointer-events:none!important;
+}
 .hero-services-backdrop>.hero::after{
   content:""!important;
   display:block!important;
   position:absolute!important;
-  z-index:20!important;
+  z-index:1!important;
   top:auto!important;
   left:50%!important;
   right:auto!important;

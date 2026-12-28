@@ -104,14 +104,32 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
 }
 
 
-/* One continuous car image spans the hero and services sections. */
+/* One continuous, width-scaled car image spans the hero and services sections.
+   Avoid cover: it scales the short raster artwork to the full combined height,
+   which is what made it look soft and pixelated. */
+.hero{border-bottom:0}
 .hero-services-backdrop{position:relative;isolation:isolate;overflow:hidden;background:#191e24}
-.hero-services-backdrop:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,rgba(21,25,30,.82),rgba(21,25,30,.38) 55%,rgba(21,25,30,.72)),url('horizon-car-bg.svg') center center / cover no-repeat;opacity:.92}
-.hero-services-backdrop .hero{background:transparent}
-.hero-services-backdrop .services{background:transparent}
+.hero-services-backdrop:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(180deg,rgba(21,25,30,.24) 0%,rgba(21,25,30,.40) 38%,rgba(21,25,30,.82) 72%,#191e24 100%),
+    url('horizon-car-bg.svg');
+  background-size:100% 100%,100% auto;
+  background-position:center,center top;
+  background-repeat:no-repeat;
+}
+.hero-services-backdrop .hero,
+.hero-services-backdrop .services{background:transparent;border-top:0;border-bottom:0}
 .hero-services-backdrop .hero:before,
 .hero-services-backdrop .services:before{content:none}
-@media(max-width:700px){.hero-services-backdrop:before{background-position:center center;opacity:.72}}
+.hero-services-backdrop>.hero,
+.hero-services-backdrop>.services{position:relative;z-index:1}
+@media(max-width:700px){
+  .hero-services-backdrop:before{
+    background-size:100% 100%,100% auto;
+    background-position:center,center top;
+  }
+}
 
 </style>
 </head>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 560" role="img" aria-labelledby="title desc">
+<title id="title">Horizon Mobile Detailing</title><desc id="desc">A sunset and car above the Horizon wordmark and Mobile Detailing.</desc>
+<defs><linearGradient id="sky" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#071522"/><stop offset=".55" stop-color="#173653"/><stop offset="1" stop-color="#8aa6c3"/></linearGradient><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe17a"/><stop offset="1" stop-color="#ff8b21"/></linearGradient></defs>
+<path d="M150 300 A500 500 0 0 1 1150 300" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M185 300 A465 465 0 0 1 1115 300 L185 300Z" fill="url(#sky)" opacity=".92"/>
+<path d="M330 300 A170 170 0 0 1 670 300Z" fill="url(#sun)"/>
+<path d="M30 305H1270" stroke="#fff" stroke-width="5"/>
+<path d="M420 306 C465 250 535 221 625 215 L790 213 C850 170 945 166 1045 191 L1135 238 C1170 248 1195 266 1205 291 L1130 306H420Z" fill="#15191e" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M790 213 C850 176 943 176 1035 198 L1105 238H760Z" fill="#15191e" stroke="#fff" stroke-width="5"/>
+<path d="M455 306 C500 262 555 251 615 251 C655 251 684 269 710 306" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M950 306 C1000 260 1060 250 1125 266" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1160 120 C1160 153 1177 170 1210 170 C1177 170 1160 187 1160 220 C1160 187 1143 170 1110 170 C1143 170 1160 153 1160 120Z" fill="#fff"/>
+<path d="M1240 85 C1240 107 1252 119 1274 119 C1252 119 1240 131 1240 153 C1240 131 1228 119 1206 119 C1228 119 1240 107 1240 85Z" fill="#fff"/>
+<text x="650" y="455" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="174" font-weight="400" letter-spacing="34">HORIZON</text>
+<path d="M70 505H250 M1050 505H1230" stroke="#fff" stroke-width="4"/>
+<text x="650" y="522" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="400" letter-spacing="22">MOBILE DETAILING</text>
+</svg>

@@ -108,6 +108,12 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
    Avoid cover: it scales the short raster artwork to the full combined height,
    which is what made it look soft and pixelated. */
 .hero{border-bottom:0}
+.hero-services-backdrop>.hero{position:relative}
+.hero-services-backdrop>.hero:after{
+  content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:min(86%,1080px);height:1px;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(198,160,100,.58) 12%,rgba(121,184,232,.42) 50%,rgba(198,160,100,.58) 88%,transparent);
+}
 .hero-services-backdrop{position:relative;isolation:isolate;overflow:hidden;background:#191e24}
 .hero-services-backdrop:before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;

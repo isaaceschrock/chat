@@ -24,7 +24,19 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
 @media(max-width:800px){.links{gap:14px}.links a:not(.btn):not([href="#team"]){display:none}.grid{grid-template-columns:1fr 1fr}.team-grid{grid-template-columns:repeat(2,1fr)}.split,.quote-grid{grid-template-columns:1fr;gap:32px}.hero{padding:86px 0 78px}}
 @media(max-width:560px){.quote-grid>div{display:contents}.quote-grid .section-head{grid-row:1}.quote-grid>form{grid-row:2}.quote-grid .contact-card:nth-child(2){grid-row:3}.quote-grid .contact-card:nth-child(3){grid-row:4}.service-tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.service-tab{padding:11px 6px;font-size:10px}.service{min-height:0;padding:18px}.wrap{width:min(var(--max),calc(100% - 30px))}nav{min-height:82px;height:auto;padding:10px 0;flex-wrap:wrap}.brandmark img{width:200px;max-height:none;height:auto}.foot{justify-content:center;text-align:center;gap:12px}.foot-brand{flex:0 1 170px}.foot-brand img{margin:0 auto}.foot>div:last-child{text-align:center}.links .btn{padding:10px 12px;font-size:11px}.hero{padding:74px 0 68px}.hero p{font-size:15px}section{padding:66px 0}.grid{grid-template-columns:1fr}.service{min-height:0}form{grid-template-columns:1fr;padding:20px}.field.full,.form-note,.status,.submit{grid-column:1}.section-head{margin-bottom:28px}}
 .field[hidden]{display:none!important}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.review-placeholder{min-height:180px;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;justify-content:space-between}.review-stars{color:var(--gold);font-size:15px;letter-spacing:.18em;opacity:.65}.review-placeholder p{color:var(--text);font-size:15px;line-height:1.7}.review-placeholder span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}@media(max-width:760px){.review-grid{grid-template-columns:1fr}}\n</style>
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.review-placeholder{min-height:180px;padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;justify-content:space-between}.review-stars{color:var(--gold);font-size:15px;letter-spacing:.18em;opacity:.65}.review-placeholder p{color:var(--text);font-size:15px;line-height:1.7}.review-placeholder span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}@media(max-width:760px){.review-grid{grid-template-columns:1fr}}\n
+/* Subtle cinematic car imagery: atmospheric, not a competing hero graphic. */
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url('horizon-car-bg.svg') no-repeat calc(100% + 300px) center / 1100px auto;opacity:.38;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.3) 52%,#000 100%)}
+.hero .wrap{position:relative;z-index:1}
+#about{position:relative;isolation:isolate;overflow:hidden;background:#191e24}
+#about:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url('horizon-car-bg.svg') no-repeat calc(0% - 300px) center / 850px auto;transform:scaleX(-1);opacity:.2;mix-blend-mode:screen;mask-image:linear-gradient(270deg,transparent 18%,rgba(0,0,0,.25) 55%,#000 100%)}
+#about>.wrap{position:relative;z-index:1}
+@media(max-width:700px){
+ .hero:before{background-position:calc(100% + 235px) center;background-size:760px auto;opacity:.27}
+ #about:before{background-position:calc(0% - 220px) center;background-size:620px auto;opacity:.15}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Main navigation">

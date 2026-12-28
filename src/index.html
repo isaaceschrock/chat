@@ -128,15 +128,6 @@ galleryViewport.addEventListener('pointerup',event=>{if(!galleryPointerActive)re
 galleryViewport.addEventListener('pointercancel',()=>{galleryPointerActive=false;galleryViewport.classList.remove('is-dragging');positionGallery(true);});
 window.addEventListener('resize',()=>positionGallery(false));
 positionGallery(false);
-gallerySlides.forEach(slide=>{const slider=slide.querySelector('.comparison-input'),stage=slide.querySelector('.comparison-stage');slider.addEventListener('input',()=>stage.style.setProperty('--split',slider.value+'%'));});
-galleryPrev.addEventListener('click',()=>moveGallery(galleryIndex-1));
-galleryNext.addEventListener('click',()=>moveGallery(galleryIndex+1));
-galleryDots.forEach((dot,index)=>dot.addEventListener('click',()=>moveGallery(index)));
-galleryViewport.addEventListener('pointerdown',event=>{if(event.target.closest('.comparison-input'))return;galleryPointerStart=event.clientX;galleryPointerActive=true;galleryViewport.classList.add('is-dragging');galleryTrack.style.transition='none';});
-galleryViewport.addEventListener('pointerup',event=>{if(!galleryPointerActive)return;galleryPointerActive=false;galleryViewport.classList.remove('is-dragging');const delta=event.clientX-galleryPointerStart;if(Math.abs(delta)>45)moveGallery(galleryIndex+(delta<0?1:-1));else moveGallery(galleryIndex);});
-galleryViewport.addEventListener('pointercancel',()=>{galleryPointerActive=false;galleryViewport.classList.remove('is-dragging');moveGallery(galleryIndex);});
-window.addEventListener('resize',()=>moveGallery(galleryIndex,false));
-moveGallery(galleryIndex,false);
 
 const form=document.getElementById('quote-form'),status=document.getElementById('form-status'),submit=document.getElementById('submit-button');
 form.addEventListener('submit',async event=>{

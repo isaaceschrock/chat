@@ -75,6 +75,34 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
   .services:before{opacity:.22}
 }
 
+
+/* Keep each car composition anchored while service cards expand.
+   A width-based image size prevents the artwork from zooming/cropping as
+   the section height changes. */
+.hero:before,
+#about:before,
+.services:before{
+  background-size:100% auto;
+  background-position:center top;
+  background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 58%,rgba(0,0,0,.12) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 58%,rgba(0,0,0,.12) 100%);
+}
+.hero:before{opacity:.38}
+#about:before{opacity:.25}
+.services:before{opacity:.29}
+@media(max-width:700px){
+  .hero:before,
+  #about:before,
+  .services:before{
+    background-size:100% auto;
+    background-position:center top;
+  }
+  .hero:before{opacity:.27}
+  #about:before{opacity:.19}
+  .services:before{opacity:.22}
+}
+
 </style>
 </head>
 <body>

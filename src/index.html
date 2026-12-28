@@ -208,6 +208,46 @@ body main section#about::before{
   pointer-events:none!important;
 }
 
+
+/* Mobile-only navigation and gallery refinements. Desktop layout is untouched. */
+@media(max-width:700px){
+  header nav{
+    min-height:0;
+    height:60px;
+    padding:7px 0;
+    flex-wrap:nowrap;
+    gap:12px;
+    overflow:hidden;
+  }
+  .brandmark{flex:0 0 88px;width:88px}
+  .brandmark img{width:88px;max-width:88px;height:auto}
+  .links{
+    display:flex!important;
+    flex:1 1 auto;
+    min-width:0;
+    width:auto;
+    gap:15px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    white-space:nowrap;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    font-size:10px;
+    line-height:1;
+  }
+  .links::-webkit-scrollbar{display:none}
+  .links a:not(.btn){display:inline-flex!important;flex:0 0 auto}
+  .links .btn{display:inline-flex;flex:0 0 auto;padding:8px 10px;font-size:10px}
+}
+@media(max-width:560px){
+  .gallery-track{gap:12px}
+  .comparison-item{flex-basis:72vw}
+  .comparison-item .comparison-stage{aspect-ratio:4/3;min-height:0}
+  .gallery-arrow{width:30px;height:30px;font-size:20px}
+  .gallery-prev{left:5px}
+  .gallery-next{right:5px}
+}
+
 </style>
 </head>
 <body>

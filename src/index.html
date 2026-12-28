@@ -9,7 +9,7 @@
 <meta name="description" content="Mobile auto detailing serving Adel, Waukee, Dallas Center, DeSoto, Van Meter and nearby Central Iowa. Request a quote from Horizon Mobile Detailing.">
 <style>
 :root{--bg:#15191e;--panel:#20262d;--panel2:#252d35;--blue:#4c91c8;--blue2:#79b8e8;--gold:#c6a064;--ink:#f4f2ed;--muted:#b6bdc5;--line:#39434d;--max:1160px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px;scroll-snap-type:y proximity}main>section{scroll-snap-align:start;scroll-margin-top:76px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px;scroll-snap-type:y proximity}main>section:not(.hero){scroll-snap-align:start;scroll-margin-top:76px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
 header{position:sticky;top:0;z-index:10;background:rgba(21,25,30,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brandmark{display:flex;align-items:center}.brandmark svg{width:54px;height:54px}.links{display:flex;align-items:center;gap:28px;color:#d2d6da;font-size:13px;font-weight:650}.links a:hover{color:var(--blue2)}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--blue);background:var(--blue);color:#08131d;padding:13px 20px;border-radius:5px;font-weight:800;font-size:13px;letter-spacing:.03em;transition:.2s}.btn:hover{background:var(--blue2);border-color:var(--blue2);transform:translateY(-1px)}.btn.outline{background:transparent;color:var(--ink);border-color:#66727d}.btn.outline:hover{border-color:var(--blue2);color:var(--blue2)}
 .hero{position:relative;overflow:hidden;padding:112px 0 104px;background:radial-gradient(ellipse at 78% 15%,rgba(66,135,190,.24),transparent 38%),linear-gradient(115deg,#171c22 0%,#1d252d 62%,#1a222a 100%);border-bottom:1px solid var(--line)}.hero:after{content:"";position:absolute;right:-12%;top:-42%;width:65%;height:150%;border:1px solid rgba(121,184,232,.14);border-radius:50%;transform:rotate(-24deg);pointer-events:none}.eyebrow{color:var(--blue2);text-transform:uppercase;letter-spacing:.19em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(42px,6.4vw,76px);line-height:1.04;letter-spacing:-.045em;max-width:760px;margin:18px 0 22px}.hero h1 span{color:var(--blue2)}.hero p{max-width:590px;color:#c2c9d0;font-size:17px;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.hero-note{margin-top:44px;color:#9da8b2;font-size:12px;letter-spacing:.04em}
@@ -56,7 +56,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:#9ea8b1;font-size:1
 <div class="field full"><label for="details">Anything else we should know?</label><textarea id="details" name="details" placeholder="Tell us about your vehicle or what you'd like done."></textarea></div>
 <p class="status" id="form-status" role="status" aria-live="polite"></p>
 <button class="btn submit" id="submit-button" type="submit">Send Quote Request</button>
-<p class="form-note">No payment is taken through this form. We’ll contact you to discuss your quote.</p>
+<p class="form-note">After submitting, please keep an eye on your email and text messages for our reply.</p>
 </form></div></section>
 </main>
 <footer><div class="wrap foot"><div><strong>HORIZON MOBILE DETAILING</strong><div>Driven by Detail. · Central Iowa</div></div><div>© <span id="year"></span> Horizon Mobile Detailing &nbsp;·&nbsp; <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a></div></div></footer>
@@ -70,7 +70,7 @@ form.addEventListener('submit',async event=>{
  status.textContent='Sending your request…';status.className='status';submit.disabled=true;submit.textContent='Sending…';
  try{
   const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
-  if(response.ok){status.textContent='Thanks! Your quote request was received. Horizon will follow up with you. Please check your email or phone for a response.';status.className='status success';form.reset();}
+  if(response.ok){status.textContent='Thanks! Your quote request was received. Horizon will follow up with you. Please keep an eye on your email and text messages for our reply.';status.className='status success';form.reset();}
   else{let data={};try{data=await response.json()}catch{};throw new Error(data.errors?.map(e=>e.message).join(', ')||'We couldn’t send that request. Please try again.');}
  }catch(error){status.textContent=error.message||'Something went wrong. Please try again or email us directly.';status.className='status error';}
  finally{submit.disabled=false;submit.textContent='Send Quote Request';}

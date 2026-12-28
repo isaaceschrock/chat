@@ -307,8 +307,13 @@ galleryTrackSlides.forEach((slide,physicalIndex)=>{
  slide.addEventListener('click',event=>{
   if(galleryIgnoreClick||event.target.closest('.comparison-input'))return;
   if(physicalIndex===galleryPhysicalIndex)return;
-  const logicalIndex=physicalIndex===0?gallerySlides.length-1:physicalIndex===gallerySlides.length+1?0:physicalIndex-1;
-  moveGallery(logicalIndex);
+  if(physicalIndex===0||physicalIndex===gallerySlides.length+1){
+   galleryIndex=physicalIndex===0?gallerySlides.length-1:0;
+   galleryPhysicalIndex=physicalIndex;
+   positionGallery(true);
+   return;
+  }
+  moveGallery(physicalIndex-1);
  });
  slide.addEventListener('keydown',event=>{
   if(event.key!=='Enter'&&event.key!==' ')return;

@@ -352,7 +352,7 @@ body main section#about::before{
 <div class="field"><label for="vehicle-size">Vehicle Size *</label><select id="vehicle-size" name="vehicle_size" required><option value="" selected disabled>Select vehicle size</option><option>Coupe / Compact Car</option><option>Sedan</option><option>Hatchback / Wagon</option><option>Small SUV / Crossover</option><option>Large SUV</option><option>Pickup Truck</option><option>Minivan</option><option>Full-Size Van</option><option>Other</option></select></div>
 <div class="field full"><label for="service">Service Interested In *</label><select id="service" name="service" required><option value="" selected disabled>Choose a service</option><option>Basic Interior</option><option>Interior Plus</option><option>Basic Exterior</option><option>Exterior Plus</option><option>Basic Full Detail</option><option>Beyond the Horizon</option><option>Custom</option><option>Not sure yet</option></select></div>
 <div class="field full" id="custom-service-field" hidden><label for="custom-service">What do you need specifically? *</label><textarea id="custom-service" name="custom_service" placeholder="Describe the service or specific work you have in mind."></textarea></div>
-<div class="field"><label for="contact-method">Preferred Contact Method *</label><select id="contact-method" name="preferred_contact_method" required><option value="" selected disabled>How should we reach you?</option><option>Text message</option><option>Email</option><option>Phone call</option></select></div>
+<div class="field"><label for="contact-method">Preferred Contact Method *</label><select id="contact-method" name="preferred_contact_method" required><option value="" selected disabled>How should we reach you?</option><option>Text message</option><option>Email</option></select></div>
 
 <div class="field full"><label for="details">Anything else we should know?</label><textarea id="details" name="details" placeholder="Tell us about your vehicle or what you'd like done."></textarea></div>
 <p class="status" id="form-status" role="status" aria-live="polite"></p>
@@ -490,7 +490,7 @@ const emailLabel=emailInput.closest('.field').querySelector('label'),phoneLabel=
 function updateContactRequirements(){
  const method=contactMethod.value;
  const emailNeeded=method==='Email';
- const phoneNeeded=method==='Text message'||method==='Phone call';
+ const phoneNeeded=method==='Text message';
  emailInput.required=emailNeeded;phoneInput.required=phoneNeeded;
  emailLabel.innerHTML=emailNeeded?'Email *':'Email <span class="optional-label">(optional)</span>';
  phoneLabel.innerHTML=phoneNeeded?'Phone Number *':'Phone Number <span class="optional-label">(optional)</span>';
